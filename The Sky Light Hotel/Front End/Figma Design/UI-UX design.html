@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hotel Management System – Figma Board</title>
+<meta name="claude:search" content="Figma-style design board for a Hotel Management System web app. It shows wireframes of every functional requirement (login, rooms, booking, admin, QR check-in, Birr payments, Amharic) in desktop, tablet and mobile frames. Yellow, white and grey palette; zoomable canvas; image slots left empty.">
+<style>
+:root{--cv:#ededed;--ct:#1b1b1b;--cl:#d9d9d9;--p:#FFCE1F;--pd:#8A6A00;--bd:#1b1b1b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--cv:#1c1c1e;--ct:#eee;--cl:#333;--bd:#FFCE1F}}
+:root[data-theme="dark"]{--cv:#1c1c1e;--ct:#eee;--cl:#333;--bd:#FFCE1F}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;background:var(--cv);color:var(--ct);font:14px/1.4 Inter,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--cv)}
+.tool{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:10px 24px;background:var(--cv);border-bottom:1px solid var(--cl)}
+.tool select,.tool input{accent-color:var(--p)}
+.board{--z:.3;padding:32px 40px}
+.info{display:flex;gap:40px;flex-wrap:wrap;align-items:flex-start}
+.tbx{border:2px solid var(--bd);padding:32px 44px;width:560px;max-width:100%}
+.tbx b{font-size:22px;display:block;margin:10px 0 6px}.tbx p{margin:0 0 8px}.tbx ol{margin:6px 0 0;padding-left:22px}
+.frl{max-width:520px}.frl ol{padding-left:22px;margin:6px 0 0}.frl li{padding:2px 0}
+.tg{font-size:11px;padding:1px 8px;border-radius:99px;background:var(--p);color:#1b1b1b;margin-left:6px}
+h2.sec{font-size:30px;margin:64px 0 24px}
+.row{display:flex;gap:40px;overflow-x:auto;padding-bottom:16px}
+.fr{flex:none;cursor:zoom-in}.cap{font-weight:600;margin-bottom:8px}
+#ov{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.75);display:none;overflow:auto;padding:calc(20px + env(safe-area-inset-top,0px)) 20px 20px}
+#ov .scr{margin:auto}
+/* screens */
+.scr{zoom:var(--z);background:#fff;color:#1b1b1b;display:flex;flex-direction:column;font:14px/1.4 Inter,system-ui,sans-serif;box-shadow:0 0 0 1px #d6d6d6;overflow:hidden}
+.d{width:1280px;height:800px}.t{width:820px;height:1060px}.m{width:390px;height:844px}
+.nv{display:flex;align-items:center;gap:22px;padding:16px 32px;border-bottom:1px solid #e6e6e6}
+.t .nv{padding:16px 24px;gap:16px}.m .nv{padding:14px 16px}
+.lg{font-weight:800;letter-spacing:.5px}.lg:before{content:"";display:inline-block;width:12px;height:12px;background:var(--p);border-radius:50%;margin-right:8px}
+.sp{flex:1}.lk{color:#555}.hb{font-size:22px}
+.b{background:var(--p);color:#1b1b1b;border-radius:99px;padding:10px 18px;text-align:center;font-weight:600}
+.b.o{background:#fff;color:#1b1b1b;border:2px solid var(--p)}.b.sm{padding:7px 14px}.b.w{grid-column:1/-1}
+.bd2{display:flex;flex:1;min-height:0}
+.sb{width:200px;border-right:1px solid #e6e6e6;padding:20px 12px;display:flex;flex-direction:column;gap:4px;flex:none}
+.t .sb{width:140px}.m .sb{display:none}
+.sb span{padding:9px 12px;border-radius:8px;color:#555}.sb .on{background:#FFF4C2;color:var(--pd);font-weight:600}
+.ct{flex:1;min-width:0;padding:28px 32px;display:flex;flex-direction:column;gap:18px;overflow:hidden}
+.t .ct{padding:24px}.m .ct{padding:16px;gap:14px}
+.ft2{padding:12px;text-align:center;color:#999;font-size:11px;border-top:1px solid #eee}
+.h{font:600 28px Georgia,serif}.m .h{font-size:22px}
+.sub{color:#777;font-size:13px}.mt{color:#555;font-size:12px}.big{font:700 24px Georgia,serif}
+.g{display:grid;gap:16px}
+.d .g{grid-template-columns:repeat(var(--n),minmax(0,1fr))}.t .g{grid-template-columns:repeat(var(--t),minmax(0,1fr))}.m .g{grid-template-columns:repeat(var(--m),minmax(0,1fr))}
+.col{display:flex;flex-direction:column;gap:14px;min-width:0}
+.cd{border:1px solid #e3e3e3;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px;background:#fff;min-width:0}
+.ph{background:#f3f3f3;border:1px dashed #bdbdbd;border-radius:8px;height:90px;display:grid;place-items:center;color:#9a9a9a;font-size:11px}
+.ph.big{height:270px}.m .ph.big{height:160px}
+.fm{display:grid;gap:14px;grid-template-columns:1fr;max-width:720px}.d .fm.two,.t .fm.two{grid-template-columns:1fr 1fr}
+.fl{display:flex;flex-direction:column;gap:5px;min-width:0}.lb{font-size:12px;font-weight:600}
+.in{border:3px solid #dedede;border-radius:99px;padding:8px 16px;color:#8a8a8a;background:#fff}
+.in.er{border-color:#c00018;color:#1b1b1b}.in.ta{height:84px;border-radius:18px}.em{color:#c00018;font-size:11px}
+.ft{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}.ft .fl{flex:1;min-width:130px}
+.tabs{display:flex;border-bottom:1px solid #e6e6e6;overflow:hidden}.tabs span{padding:8px 14px;color:#777;white-space:nowrap}
+.tabs .on{color:#1b1b1b;border-bottom:4px solid var(--p);font-weight:700}
+.chs{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid #ddd;border-radius:99px;padding:4px 12px;font-size:12px}
+.tb{border:1px solid #e3e3e3;border-radius:10px;overflow:hidden}
+.th,.tr{display:flex;padding:11px 14px;gap:10px;border-top:1px solid #eee}.th{background:#fafafa;font-weight:700;font-size:12px;border-top:0}
+.th span,.tr span{flex:1;min-width:0}.m .th span:nth-child(n+4),.m .tr span:nth-child(n+4){display:none}
+.bg{border-radius:99px;padding:2px 10px;font-size:11px;font-weight:600;background:#eee;white-space:nowrap}
+.ok{background:#dff5ea;color:#157a4b}.wn{background:#fff1cc;color:#8a6200}.pk{background:#FFF4C2;color:var(--pd)}.rd{background:#fbdada;color:#a00}
+.al{padding:10px 14px;border-radius:8px;font-weight:600}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed #eee}
+.bars{display:flex;gap:10px;height:120px}.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.bars i{width:100%;background:var(--p);border-radius:4px 4px 0 0}.bars em{font-size:10px;font-style:normal;color:#888}
+.qr{display:grid;grid-template-columns:repeat(11,1fr);width:150px;height:150px;margin:auto;outline:1px solid #ddd;outline-offset:6px}
+.qr i{background:#fff}.qr i.k{background:#1b1b1b}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal em{font-style:normal;color:#888;font-size:11px}.cal span{padding:6px 0;border-radius:6px}.cal .sl{background:var(--p);color:#1b1b1b;font-weight:700}
+.rt{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee}
+.star{color:#F2B705;letter-spacing:3px;font-size:18px}.bt{display:flex;gap:10px;flex-wrap:wrap}
+</style></head>
+<body>
+<div class="tool">
+  <b>Hotel Management System · Figma board</b>
+  <label>Zoom <input id="z" type="range" min=".15" max=".6" step=".01" value=".3"></label>
+  <label>Group by <select id="gm"><option value="dev">Device (like your example)</option><option value="req">Requirement</option></select></label>
+  <span>Click any frame to open it full size</span>
+</div>
+<div class="board" id="bd">
+  <div class="info">
+    <div class="tbx">
+      <b>Project Title:</b><p>Hotel Management System</p>
+      <b>Project description</b>
+      <p>A web-based system where guests browse, book and cancel rooms, and hotel staff manage rooms, bookings, check-in/out, payments and housekeeping.</p>
+      <b>Group members · Section I</b>
+      <ol><li>Alazar Desalegn · RCDI/0865/2017</li><li>Dawit Ayalew · RCDI/1426/2017</li><li>Humeyni Mohammed · RCDI/0082/2017</li><li>Kaleb Asfaw · RCDI/0872/2017</li><li>Seid Siru · RCDI/1716/2017</li></ol>
+    </div>
+    <div class="frl"><b>Functional requirements</b><ol id="frl"></ol></div>
+  </div>
+  <div id="cv"></div>
+</div>
+<div id="ov"></div>
+<script>
+const R=(n,f)=>Array.from({length:n},(_,i)=>f(i)),J=a=>a.join(''),$=s=>document.querySelector(s);
+const bd=(t,c)=>`<span class="bg ${c}">${t}</span>`;
+const gs=(n,t,m)=>`style="--n:${n};--t:${t};--m:${m}"`;
+const B={
+h:(t,s)=>`<div><div class=h>${t}</div>${s?`<div class=sub>${s}</div>`:''}</div>`,
+f:(fs,btn,o='')=>`<div class="fm ${o}">${J(fs.map(x=>{let[l,e]=x.split('|'),v;[l,v]=l.split('=');return`<div class=fl><div class=lb>${l}</div><div class="in${e?' er':''}">${e?'abc@':v||'Enter '+l.toLowerCase()}</div>${e?`<div class=em>${e}</div>`:''}</div>`}))}${btn?`<div class="b w">${btn}</div>`:''}</div>`,
+fl:(a,btn='Search')=>`<div class=ft>${J(a.map(x=>{const[l,v]=x.split('=');return`<div class=fl><div class=lb>${l}</div><div class=in>${v}</div></div>`}))}<div class=b>${btn}</div></div>`,
+c:(a,btn='Book now',n=3)=>`<div class=g ${gs(n,2,1)}>${J(a.map(x=>`<div class=cd><div class=ph>Image</div><b>${x[0]}</b><div class=sub>${x[1]}</div><div class=mt>${x[2]||''}</div><div class="b o">${btn}</div></div>`))}</div>`,
+t:(c,r)=>`<div class=tb><div class=th>${J(c.map(x=>`<span>${x}</span>`))}</div>${J(r.map(x=>`<div class=tr>${J(x.map(y=>`<span>${y}</span>`))}</div>`))}</div>`,
+tabs:(a,i=0)=>`<div class=tabs>${J(a.map((x,j)=>`<span class="${j==i?'on':''}">${x}</span>`))}</div>`,
+ch:a=>`<div class=chs>${J(a.map(x=>`<span class=chip>${x}</span>`))}</div>`,
+s:(a,n=4)=>`<div class=g ${gs(n,2,n>3?2:1)}>${J(a.map(x=>`<div class=cd><div class=sub>${x[0]}</div><div class=big>${x[1]}</div></div>`))}</div>`,
+k:(a,t)=>`<div class=cd>${t?`<b>${t}</b>`:''}${J(a.map(x=>`<div class=kv><span>${x[0]}</span><b>${x[1]}</b></div>`))}</div>`,
+bars:a=>`<div class=cd><b>Weekly occupancy</b><div class=bars>${J(a.map((x,i)=>`<div><i style="height:${x}%"></i><em>${'MTWTFSS'[i]}</em></div>`))}</div></div>`,
+qr:()=>`<div class=qr>${J(R(121,i=>{const a=i%11,b=i/11|0,f=(a<3&&b<3)||(a>7&&b<3)||(a<3&&b>7);return`<i class="${f||(a*b+a+b)%3==0?'k':''}"></i>`}))}</div>`,
+st:n=>`<span class=star>${'★'.repeat(n)}<span style="opacity:.25">${'★'.repeat(5-n)}</span></span>`,
+rate:(l,n)=>`<div class=rt><span>${l}</span>${B.st(n)}</div>`,
+al:(t,c)=>`<div class="al ${c}">${t}</div>`,
+col:(...x)=>`<div class=col>${J(x)}</div>`,
+two:(a,b)=>`<div class=g ${gs(2,2,1)}>${a}${b}</div>`,
+ta:l=>`<div class=fl><div class=lb>${l}</div><div class="in ta">Write here</div></div>`,
+bt:a=>`<div class=bt>${J(a.map((x,i)=>`<div class="b${i?' o':''}">${x}</div>`))}</div>`,
+cal:(t,off,sel)=>`<div class=cd><b>${t}</b><div class=cal>${J([...'SMTWTFS'].map(d=>`<em>${d}</em>`))}${J(R(off,()=>'<i></i>'))}${J(R(30,i=>`<span class="${i+1>=sel[0]&&i+1<=sel[1]?'sl':''}">${i+1}</span>`))}</div></div>`
+};
+const RM=[['Standard Room','ETB 2,500 / night','2 guests · Wi-Fi · TV'],['Deluxe Room','ETB 3,800 / night','3 guests · Balcony'],['Executive Suite','ETB 6,200 / night','4 guests · Lounge'],['Family Room','ETB 4,500 / night','5 guests · 2 beds'],['Single Room','ETB 1,800 / night','1 guest · Wi-Fi'],['Presidential Suite','ETB 12,000 / night','6 guests · Spa']];
+const F=[
+{n:'User Registration & Login',r:'Guest / Admin',b:()=>[B.tabs(['Register','Login']),B.f(['Full name','Email|Enter a valid email address','Phone number','Account type=Guest ▾','Password','Confirm password'],'Create account','two'),'<div class=sub>Already registered? Login. Admin accounts are created by the manager.</div>']},
+{n:'Rooms Page: Search & Filters',r:'Guest',b:()=>[B.h('Our rooms','Filter by type, price and capacity'),B.fl(['Check-in=12 Dec 2026','Check-out=15 Dec 2026','Type=All types ▾','Price=Any ▾','Capacity=Any ▾']),B.c(RM)]},
+{n:'Room Details',r:'Guest',b:()=>[B.h('Deluxe Room','ETB 3,800 per night'),B.two('<div class="ph big">Image gallery</div>',B.col(B.ch(['Wi-Fi','TV','Breakfast','AC','Balcony']),'<div class=sub>A bright room with a double bed, work desk and city view. Add the real description here.</div>',B.k([['Type','Deluxe'],['Capacity','3 guests'],['Bed','1 double + 1 single'],['Size','32 m²']]),B.bt(['Book now','Check availability'])))]},
+{n:'Booking Form (Availability & Auto Cost)',r:'Guest',b:()=>[B.h('Book Deluxe Room','Pick your dates and guests'),B.two(B.col(B.f(['Check-in=12 Dec 2026','Check-out=15 Dec 2026','Guests=2 adults ▾','Special requests'],'','two'),B.al('✓ Room is available for these dates','ok')),B.col(B.k([['Room','Deluxe Room'],['Nights','3'],['Rate','ETB 3,800'],['Subtotal','ETB 11,400'],['VAT 15%','ETB 1,710'],['Total','ETB 13,110']],'Price summary'),'<div class="b">Confirm booking</div>'))]},
+{n:'My Bookings: Track & Cancel',r:'Guest',b:()=>[B.h('My bookings','Track or cancel your reservations'),B.tabs(['Upcoming','Past','Cancelled']),B.t(['Reference','Room','Status','Dates','Action'],[['HMS-1041','Deluxe Room',bd('Confirmed','ok'),'12–15 Dec','Cancel'],['HMS-1050','Family Room',bd('Pending','wn'),'24–27 Dec','Cancel'],['HMS-1038','Standard Room',bd('Checked-out','pk'),'02–04 Dec','Rate stay'],['HMS-1022','Suite',bd('Cancelled','rd'),'20–22 Nov','–']])]},
+{n:'Admin Dashboard',r:'Admin',a:1,act:0,b:()=>[B.h('Dashboard','Today at a glance'),B.s([['Total rooms','48'],['Occupancy','72%'],['Check-ins today','9'],['Revenue today','ETB 84,500']]),B.two(B.bars([60,75,50,85,70,90,65]),B.t(['Reference','Guest','Status'],[['HMS-1041','Abebe K.',bd('Confirmed','ok')],['HMS-1050','Selam T.',bd('Pending','wn')],['HMS-1052','Hana G.',bd('Confirmed','ok')]]))]},
+{n:'Admin: Room Management (Add / Edit / Delete)',r:'Admin',a:1,act:1,b:()=>[`<div class=ft><div class=h style="flex:1">Rooms</div><div class=b>+ Add room</div></div>`,B.t(['Room','Type','Status','Price','Actions'],[['101','Standard',bd('Available','ok'),'ETB 2,500','Edit · Delete'],['102','Deluxe',bd('Occupied','pk'),'ETB 3,800','Edit · Delete'],['201','Suite',bd('Maintenance','wn'),'ETB 6,200','Edit · Delete']]),B.k([],'Add / edit room'),B.f(['Room number','Type=Deluxe ▾','Price (ETB)','Capacity','Amenities','Status=Available ▾'],'Save room','two')]},
+{n:'Admin: Booking Management & Guest Info',r:'Admin',a:1,act:2,b:()=>[B.h('Bookings','Confirm, check in and check out guests'),B.tabs(['All','Pending','Confirmed','Checked-in','Checked-out']),B.t(['Reference','Guest','Status','Room','Dates','Action'],[['HMS-1050','Selam T.',bd('Pending','wn'),'201','24–27 Dec','Confirm'],['HMS-1041','Abebe K.',bd('Confirmed','ok'),'102','12–15 Dec','Check in'],['HMS-1036','Yonas B.',bd('Checked-in','pk'),'105','09–11 Dec','Check out']]),B.k([['Name','Abebe Kebede'],['Phone','+251 9— — — —'],['Email','abebe@mail.com'],['Stay','12–15 Dec · Room 102']],'Guest information')]},
+{n:'Ethiopian & Gregorian Calendar',r:'Guest / Admin',b:()=>[B.h('Choose your dates','View in either calendar'),B.ch(['Gregorian','Ethiopian','Both']),B.two(B.cal('December 2026',2,[12,15]),B.cal('Tahsas 2019 (E.C.)',4,[3,6])),B.k([['Check-in','12 Dec 2026 · Tahsas 3, 2019'],['Check-out','15 Dec 2026 · Tahsas 6, 2019']])]},
+{n:'QR Code Reservation Check-in',r:'Guest / Admin',b:()=>[B.h('QR check-in','Show the code at reception'),B.two(`<div class=cd><b>Booking HMS-1041</b>${B.qr()}<div class=sub style="text-align:center">Reference HMS-1041</div><div class="b o">Download QR</div></div>`,B.col(B.f(['Scan QR or enter reference=HMS-1041'],'Look up booking'),B.k([['Guest','Abebe Kebede'],['Room','102 · Deluxe'],['Status',bd('Confirmed','ok')]]),'<div class=b>Check in guest</div>'))]},
+{n:'Housekeeping & Room Status',r:'Admin',a:1,act:3,b:()=>[B.h('Housekeeping','Update room status'),B.ch(['Clean','Dirty','Occupied','Ready','Under maintenance']),`<div class=g ${gs(4,3,2)}>${J([['101','Clean','ok'],['102','Occupied','pk'],['103','Dirty','rd'],['104','Ready','ok'],['201','Maintenance','wn'],['202','Dirty','rd'],['203','Clean','ok'],['204','Ready','ok']].map(x=>`<div class=cd><b>Room ${x[0]}</b>${bd(x[1],x[2])}<div class=in>Update status ▾</div></div>`))}</div>`]},
+{n:'Payments (ETB) & Receipts',r:'Admin',a:1,act:4,b:()=>[B.h('Payments','Amounts in Ethiopian Birr'),B.s([['Billed','ETB 213,000'],['Paid','ETB 176,500'],['Balance','ETB 36,500']],3),B.t(['Receipt','Guest','Method','Status','Amount'],[['R-2041','Abebe K.','Telebirr',bd('Paid','ok'),'13,110'],['R-2042','Selam T.','Bank transfer',bd('Partial','wn'),'5,000'],['R-2043','Hana G.','Cash',bd('Unpaid','rd'),'0']]),B.f(['Booking reference','Amount (ETB)','Method=Telebirr ▾'],'Save payment','two'),B.bt(['Generate receipt'])]},
+{n:'Guest Feedback & Rating',r:'Guest',b:()=>[B.h('Rate your stay','Tell us how it went after checkout'),`<div class=cd>${B.rate('Cleanliness',5)}${B.rate('Service',4)}${B.rate('Room quality',4)}${B.rate('Overall',5)}</div>`,B.ta('Your feedback'),'<div class=b>Submit feedback</div>']},
+{n:'Smart Room Recommendation',r:'Guest',b:()=>[B.h('Find the best room for you','Answer a few questions'),B.f(['Budget (ETB)','Guests=2 ▾','Room type=Any ▾','Amenities=Wi-Fi, Breakfast ▾','Dates=12–15 Dec'],'Recommend rooms','two'),B.c([['Deluxe Room','ETB 3,800 / night','Match 95%'],['Standard Room','ETB 2,500 / night','Match 88%'],['Family Room','ETB 4,500 / night','Match 76%']])]},
+{n:'Amharic / English Language Switch',r:'Guest / Admin',b:()=>[B.h('ቋንቋ · Language','Switch the whole system'),B.ch(['English','አማርኛ']),B.fl(['መግቢያ ቀን=12 ዲሴምበር','መውጫ ቀን=15 ዲሴምበር','እንግዶች=2 ▾'],'ክፍሎችን ፈልግ'),B.c([['መደበኛ ክፍል','ዋጋ 2,500 ብር በአንድ ሌሊት'],['ዴሉክስ ክፍል','ዋጋ 3,800 ብር በአንድ ሌሊት'],['ቪአይፒ ስዊት','ዋጋ 12,000 ብር በአንድ ሌሊት']],'አሁን ያስይዙ')]}
+];
+const SB=['Dashboard','Rooms','Bookings','Housekeeping','Payments'];
+const pad=i=>String(i+1).padStart(2,'0');
+function scr(dv,f){
+ const links=f.a?['Admin panel']:['Rooms','My bookings','Recommend'];
+ const nav=`<div class=nv><b class=lg>Sky Light</b><span class=sp></span>${dv=='m'?'<span class=hb>☰</span>':J(links.map(x=>`<span class=lk>${x}</span>`))+'<span class=lk>EN | አማ</span><span class="b sm">'+(f.a?'Admin ▾':'Login')+'</span>'}</div>`;
+ const sb=f.a?`<div class=sb>${J(SB.map((x,i)=>`<span class="${i==f.act?'on':''}">${x}</span>`))}</div>`:'';
+ return`<div class="scr ${dv}">${nav}<div class=bd2>${sb}<div class=ct>${J(f.b())}</div></div><div class=ft2>© 2026 Hotel Management System</div></div>`}
+const fr=(dv,f,i)=>`<div class=fr><div class=cap>FR-${pad(i)} · ${f.n}</div>${scr(dv,f)}</div>`;
+const D={d:'Desktop Version',t:'Tablet Version',m:'Mobile Phone Version'};
+function render(){
+ $('#cv').innerHTML=$('#gm').value=='dev'?J([...'dtm'].map(dv=>`<h2 class=sec>${D[dv]}</h2><div class=row>${J(F.map((f,i)=>fr(dv,f,i)))}</div>`))
+ :J(F.map((f,i)=>`<h2 class=sec>FR-${pad(i)} · ${f.n}</h2><div class=row>${J([...'dtm'].map(dv=>fr(dv,f,i)))}</div>`))}
+$('#frl').innerHTML=J(F.map(f=>`<li>${f.n}<span class=tg>${f.r}</span></li>`));
+$('#z').oninput=e=>$('#bd').style.setProperty('--z',e.target.value);
+$('#gm').onchange=render;
+$('#cv').onclick=e=>{const s=e.target.closest('.scr');if(!s)return;const o=$('#ov'),c=s.cloneNode(true),w=s.classList.contains('d')?1280:s.classList.contains('t')?820:390,h=s.classList.contains('d')?800:s.classList.contains('t')?1060:844;
+ c.style.zoom=Math.min(1,(innerWidth-40)/w,(innerHeight-40)/h);o.innerHTML='';o.appendChild(c);o.style.display='block'};
+$('#ov').onclick=e=>{if(e.target.id=='ov')e.target.style.display='none'};
+document.onkeydown=e=>{if(e.key=='Escape')$('#ov').style.display='none'};
+render();
+</script></body></html>
