@@ -1,0 +1,114 @@
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 10px 20px; border-radius: var(--radius-pill);
+  border: 2px solid transparent; font-weight: 600; cursor: pointer;
+  transition: transform .1s, background .15s;
+}
+.btn:active { transform: scale(.98); }
+.btn-primary { background: var(--yellow); color: var(--ink); }
+.btn-primary:hover { background: #f2c000; }
+.btn-outline { background: var(--white); border-color: var(--yellow); color: var(--ink); }
+.btn-outline:hover { background: var(--yellow-soft); }
+.btn-dark { background: var(--ink); color: var(--white); }
+.btn-dark:hover { background: #000; }
+.btn-lg { padding: 14px 28px; }
+.btn-block { width: 100%; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+
+.chip {
+  display: inline-block; padding: 6px 16px; border-radius: var(--radius-pill);
+  background: var(--yellow-soft); color: var(--yellow-dark);
+  font-size: .8rem; font-weight: 600; margin-bottom: 20px;
+}
+
+/* ---------- Header / nav ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255,255,255,.88); backdrop-filter: blur(10px);
+  border-bottom: 1px solid #ececec;
+}
+.nav-row { display: flex; align-items: center; min-height: var(--header-h); gap: 24px; }
+.logo { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1.15rem; }
+.logo-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--yellow); display: inline-block; }
+.menu { display: flex; align-items: center; gap: 32px; margin-left: auto; }
+.links { display: flex; gap: 28px; }
+.links a { color: #555; font-weight: 500; }
+.links a:hover, .links a.active { color: var(--ink); font-weight: 700; }
+.actions { display: flex; align-items: center; gap: 12px; }
+.lang { display: flex; align-items: center; gap: 6px; color: var(--muted); }
+.lang-btn { background: none; border: 0; cursor: pointer; color: var(--muted); padding: 4px; }
+.lang-btn.is-active { color: var(--ink); font-weight: 700; }
+.nav-toggle { display: none; }
+.burger { display: none; margin-left: auto; cursor: pointer; width: 28px; }
+.burger span { display: block; height: 3px; background: var(--ink); margin: 5px 0; border-radius: 2px; }
+
+/* ---------- Hero (blurred background) ---------- */
+.hero { position: relative; overflow: hidden; isolation: isolate; padding: 64px 0 56px; }
+.hero::before {
+  content: ""; position: absolute; inset: -80px; z-index: -1; filter: blur(30px);
+  background:
+    radial-gradient(circle at 8% 12%, var(--yellow) 0, transparent 38%),
+    radial-gradient(circle at 92% 6%, var(--yellow-mid) 0, transparent 34%),
+    radial-gradient(circle at 60% 95%, #FFF0A8 0, transparent 40%);
+  /* To use your own photo instead, replace the line above with:
+     background: url('../assets/images/hero-bg.jpg') center/cover; */
+}
+.hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
+
+/* Image placeholder (delete the dashed look when you add a real <img>) */
+.ph {
+  display: grid; place-items: center; min-height: 160px;
+  background: #f3f3f3; border: 2px dashed #bdbdbd; border-radius: var(--radius-md);
+  color: #9a9a9a; font-size: .8rem; overflow: hidden;
+}
+.ph img { width: 100%; height: 100%; object-fit: cover; }
+.hero-img { min-height: 360px; }
+
+/* ---------- Search bar ---------- */
+.search {
+  display: grid; grid-template-columns: repeat(4, 1fr) auto; gap: 16px; align-items: end;
+  margin-top: 48px; padding: 20px 24px;
+  background: rgba(255,255,255,.78); backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,.9); border-radius: 20px;
+}
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field label { font-size: .75rem; font-weight: 600; color: var(--muted); }
+.field input, .field select {
+  height: 46px; padding: 0 16px; background: var(--white);
+  border: 3px solid var(--line); border-radius: var(--radius-pill); width: 100%;
+}
+.field input:focus, .field select:focus { border-color: var(--yellow); outline: 0; }
+
+/* ---------- Cards ---------- */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.card {
+  display: flex; flex-direction: column; gap: 8px; padding: 16px;
+  background: var(--white); border: 1px solid #eee; border-radius: var(--radius-md);
+}
+.card .ph { min-height: 180px; margin-bottom: 8px; }
+.price { color: var(--yellow-dark); font-weight: 700; }
+.meta { color: var(--muted); font-size: .9rem; flex: 1; }
+.card .btn { margin-top: 12px; }
+
+/* ---------- Features ---------- */
+.features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.feature { padding: 20px; background: var(--white); border: 1px solid #eee; border-radius: var(--radius-md); }
+.feature .icon { display: block; width: 44px; height: 44px; border-radius: 12px; background: var(--yellow); margin-bottom: 16px; }
+.feature p { color: var(--muted); font-size: .9rem; margin-top: 6px; }
+
+/* ---------- Call to action ---------- */
+.cta {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  padding: 48px; background: var(--yellow); border-radius: var(--radius-lg);
+}
+.cta p { margin-top: 8px; color: #4a3d00; }
+
+/* ---------- Footer ---------- */
+.site-footer { margin-top: 72px; padding: 48px 0 24px; background: var(--ink); color: #c8c8c8; }
+.logo-light { color: var(--white); }
+.footer-grid { display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+.footer-note { margin-top: 12px; font-size: .9rem; }
+.footer-links { display: flex; gap: 24px; }
+.footer-links a:hover { color: var(--white); }
+.copyright { text-align: center; font-size: .75rem; color: #969696; margin-top: 40px; }

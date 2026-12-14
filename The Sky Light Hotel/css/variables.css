@@ -1,0 +1,24 @@
+/* Sky Light design tokens: change colours and fonts here only */
+:root {
+  --yellow: #FFCE1F;
+  --yellow-soft: #FFF4C2;
+  --yellow-mid: #FFE27A;
+  --yellow-dark: #8A6A00;
+  --ink: #1B1B1B;
+  --muted: #777777;
+  --line: #DEDEDE;
+  --bg: #FCFCFA;
+  --white: #FFFFFF;
+  --success: #157A4B;
+  --danger: #C00018;
+
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-pill: 999px;
+
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-head: 'Lora', Georgia, serif;
+
+  --container: 1120px;
+  --header-h: 72px;
+}

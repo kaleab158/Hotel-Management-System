@@ -1,0 +1,35 @@
+/* Tablet and below */
+@media (max-width: 1024px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-img { min-height: 260px; }
+  .search { grid-template-columns: 1fr 1fr; }
+  .search .btn { grid-column: 1 / -1; }
+  .features { grid-template-columns: repeat(2, 1fr); }
+  .cards { gap: 16px; }
+  .card .ph { min-height: 130px; }
+}
+
+/* Menu turns into a hamburger */
+@media (max-width: 900px) {
+  .burger { display: block; }
+  .menu {
+    display: none; position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 20px;
+    padding: 20px 16px 24px; background: var(--white); border-bottom: 1px solid #ececec;
+  }
+  .nav-toggle:checked ~ .menu { display: flex; }
+  .links { flex-direction: column; gap: 14px; }
+  .actions { flex-wrap: wrap; }
+}
+
+/* Phone */
+@media (max-width: 640px) {
+  .section { padding: 48px 0; }
+  .hero { padding: 40px 0 40px; }
+  .search { grid-template-columns: 1fr; padding: 16px; }
+  .cards { grid-template-columns: 1fr; }
+  .features { grid-template-columns: 1fr; }
+  .cta { flex-direction: column; align-items: flex-start; padding: 28px 24px; }
+  .btn-row .btn { flex: 1; }
+  .footer-grid { flex-direction: column; }
+}
